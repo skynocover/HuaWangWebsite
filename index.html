@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNI 華網分會｜會員專業別</title>
+<meta name="description" content="BNI 華網分會會員專業別一覽，找到你需要的合作夥伴。">
+<style>
+  :root {
+    --bg: #f6f4f1; --card: #fff; --ink: #1d1b19; --muted: #6b655e;
+    --line: #e4dfd8; --accent: #c8102e; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151413; --card: #211f1d; --ink: #f2efeb; --muted: #a39c93; --line: #35322e; --accent: #ff5c70; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  header { padding: 32px 16px 8px; max-width: 960px; margin: 0 auto; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: 13px; margin: 0; }
+  h1 { font-size: clamp(26px, 7vw, 40px); line-height: 1.2; margin: 6px 0 8px; text-wrap: balance; }
+  .lede { color: var(--muted); margin: 0; }
+  .tools { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 12px 16px; max-width: 960px; margin: 0 auto; }
+  input[type=search] { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; }
+  .chips button { flex: none; font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .chips button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  [tabindex="-1"]:focus { outline: none; }
+  main { max-width: 960px; margin: 0 auto; padding: 4px 16px 48px;
+    display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none;
+    display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; padding: 12px; align-items: center; transition: transform .15s; }
+  .card:active { transform: scale(.98); }
+  .card::after { content: "›"; color: var(--muted); font-size: 24px; padding-right: 4px; grid-column: 3; grid-row: 1; }
+  .ph, .hero { object-fit: cover; object-position: top; background: var(--line);
+    outline: 1px solid rgb(0 0 0 / .06); outline-offset: -1px; }
+  .ph { width: 84px; height: 84px; border-radius: 12px; }
+  .pro { color: var(--accent); font-weight: 700; font-size: 15px; margin: 0; }
+  .name { font-size: 18px; font-weight: 700; margin: 0; }
+  .co { color: var(--muted); font-size: 14px; margin: 0; }
+  .gw { grid-column: 1 / -1; margin: 0; padding-top: 10px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; }
+  .gw dt { color: var(--muted); white-space: nowrap; }
+  .gw dd { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+  /* profile */
+  .profile { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; padding: 8px 0 16px; }
+  .hero { width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: 20px; }
+  .profile .pro { margin-top: 20px; font-size: 16px; }
+  .profile h1 { margin: 4px 0; }
+  .profile .co { font-size: 16px; }
+  .about { margin: 16px 0 0; }
+  .profile h2 { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 28px 0 8px; }
+  .profile ul { margin: 0; padding-left: 1.2em; }
+  .links { display: grid; gap: 8px; }
+  .links a { display: flex; justify-content: space-between; padding: 14px 16px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--line); color: inherit; text-decoration: none; font-weight: 600; }
+  .links a::after { content: "↗"; color: var(--accent); }
+  .tag { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 32px; }
+</style>
+</head>
+<body>
+<div id="home">
+<header>
+  <p class="eyebrow">BNI 華網分會</p>
+  <h1>一個專業，一位代表</h1>
+  <p class="lede">全台第一個全線上成立的分會。找到你需要的專業，點進去看完整介紹。</p>
+</header>
+
+<div class="tools">
+  <input type="search" id="q" placeholder="搜尋專業，例如：影片、律師、茶" aria-label="搜尋">
+  <div class="chips" id="chips" role="group" aria-label="產業分類"></div>
+</div>
+
+<main id="list"></main>
+</div>
+
+<article id="profile" class="profile" hidden></article>
+
+<footer>BNI 華網分會 · 有溫度 · 有效率 · 有合作</footer>
+
+<script>
+// ponytail: data inline, no build step. Move to a JSON/Google Sheet when non-devs need to edit.
+const M = [
+  { n: "鐘暐婷 KK", pro: "酒類釀造・客製紀念酒", co: "樹林酒廠", cat: "餐飲食品", id: "kk", about: "樹林酒廠位於新北市樹林，製酒歷史可追溯至 1906 年，近年轉型為特殊酒酒廠，推出 ShinyQ 炫霓刻星漩酒系列與客製酒品牌「一品久」。",
+    l: {"官網": "https://www.shulinwinery.com.tw/", "ShinyQ 星漩酒": "https://shinyqtaiwan.com/", "ShinyQ Instagram": "https://www.instagram.com/shinyq.taiwan", "ShinyQ LINE": "https://line.me/R/ti/p/@567cpboi"},
+    s: ["企業客製紀念酒、IP 品牌代工", "三峽碧螺春茶酒、果香青花椒酒等特色酒", "餐飲食材供應與活動企劃整合", "餐酒會媒合、市集主辦"],
+    w: "餐酒館、酒吧、企業福委會、國內外經銷商" },
+  { n: "黃崇恩 Devin", pro: "品牌設計顧問", co: "Devellen 恆芯設計", cat: "品牌行銷", id: "devin", about: "Devellen Design 是品牌設計與創新顧問公司，服務新創、產品團隊與創作者，提供品牌策略、品牌設計、使用者體驗、網站、產品與包裝設計。",
+    l: {"官網": "https://devellen.com/tw", "Instagram": "https://www.instagram.com/devellen.design/"},
+    s: ["品牌健檢、商標、識別系統", "網站 UX/UI、包裝、展場、銷售簡報", "Red Dot、Good Design Award 等國際獎項"],
+    w: "具 ESG 價值的企業、中大型國際企業" },
+  { n: "周耕發 Bryan", pro: "家具設計製造", co: "SMILE LIVING 微笑家居", cat: "空間活動", id: "bryan", about: "Smile Living 微笑家居是台北的家具品牌，展間位於大安區青田街。",
+    l: {"Facebook": "https://www.facebook.com/smileliving.furniture/"},
+    s: ["世界各地特色選品", "客製化家具，印尼自營工廠", "大安區青田街展場"],
+    w: "室內設計師、旅館民宿業者、家具通路商" },
+  { n: "盧子軒 Kevin", pro: "室內設計師軟體平台", co: "dotbrand 點唐科技", cat: "科技資訊", id: "kevin", about: "點唐科技（dotbrand）開發給室內設計師用的 AI 提案工具，從平面圖到渲染圖、報價系統與故事簡報，協助設計師與業主溝通、促成簽約。",
+    l: {"官網": "https://dotbrand.design", "Instagram": "https://www.instagram.com/dotbranddesign/", "Facebook": "https://www.facebook.com/dotBRANDai", "LINE": "https://lin.ee/zVSTsx7C"},
+    s: ["室內設計提案簡報與圖片渲染", "有依據的報價系統", "幫助設計團隊 2 週拿 6 案"],
+    w: "3–15 人室內設計公司、高端家具廠商、豪宅建商" },
+  { n: "邱馨慧", pro: "親子養育", co: "櫻來特親子養育", cat: "健康母嬰", id: "xinhui", about: "櫻來特親子養育結合經典智慧與科學育兒，提供親子教養內容、案例、免費資源與家長諮詢。",
+    l: {"官網": "https://enlight.academy"},
+    s: ["企業親子養育內訓", "育兒困擾一對一諮詢", "智慧父母研習社、季度年度陪跑"],
+    w: "有親子教育需求的家長、企業內訓窗口、母嬰品牌" },
+  { n: "詹述親", pro: "AI 健康飲食 App", co: "Healthy Plate 心意連", cat: "科技資訊", id: "shuqin", about: "Healthy Plate 是心意連推出的 AI 飲食紀錄 App：拍下餐點，AI 估算份量、熱量與營養比例，也可搭配智慧餐盤，並提供企業員工健康方案。",
+    l: {"官網": "https://healthyplate.app/", "App Store": "https://apps.apple.com/tw/app/id6743633499"},
+    s: ["AI 飲食紀錄與健康行為數據", "Rewards 兌換回饋", "體育署 ASPN 運動科技加速器團隊"],
+    w: "連鎖健身房、健康餐飲品牌、企業人資／ESG 部門" },
+  { n: "吳柏叡 Reno", pro: "影像創意策略", co: "NICEBOYZ 吉映影像", cat: "品牌行銷", id: "reno", about: "Niceboyz 吉映影像成立於 2020 年，拍攝品牌與個人形象影片、IPO 企業簡介、商業廣告、訪談紀錄片與社群短影音，從創意策略到後製一手包辦。",
+    l: {"官網": "https://niceboyz.com.tw", "Instagram": "https://instagram.com/niceboyz_production/", "Facebook": "https://www.facebook.com/Niceboyzproduction/", "YouTube": "https://www.youtube.com/@niceboyzproduction"},
+    s: ["企業形象、創辦人品牌傳記", "ESG 與招募形象影像", "商品廣告、訪談紀錄片"],
+    w: "品牌顧問公司、海外參展企業、傳產接班人" },
+  { n: "洪翊翔 Ethan", pro: "台灣高山茶", co: "雲夢茗園／興義誠文創", cat: "餐飲食品", id: "ethan", about: "雲夢茗園位於南投仁愛鄉武界，以友善農耕生產台灣高山茶、春茶、冬茶與紅水烏龍，並在台中設有展示店。",
+    l: {"雲夢茗園官網": "https://www.twhazetea.com/", "線上訂購": "https://twhazetea.liteshop.tw/", "Facebook": "https://www.facebook.com/twhazetea", "LINE": "https://line.me/R/ti/p/%40arashi1992"},
+    s: ["產地認證、安全檢測的高山茶", "南投比賽茶金牌", "小量客製茶葉茶包、禮贈品"],
+    w: "有送禮需求的企業、團購主、通路商" },
+  { n: "吳有擇", pro: "AI 數位轉型", co: "零創科技", cat: "科技資訊", id: "youze", about: "零創科技（Spryinno）是台中的 AI 新創，推出 AI 採購詢價助理與給律師事務所的 Lex AI 法務助理，入選 2025 台灣新創世界盃 Top 50。",
+    l: {"官網": "https://spryinno.com/"},
+    s: ["AI 自動追蹤報價、整理報表", "數位轉型／AI 轉型顧問", "2025 台灣新創世界盃 Top50"],
+    w: "製造業、傳產、系統整合商（SI/ERP/MRP）" },
+  { n: "李國寧 Gary", pro: "月子中心母嬰平台", co: "赤將國際", cat: "健康母嬰", id: "gary", about: "赤將國際經營 MamiGuide 媽咪指南，提供月子中心與月子餐查詢、免費預約、孕產育兒文章與一對一諮詢，並推動母嬰產業評選「金孕獎」。",
+    l: {"MamiGuide 官網": "https://mamiguide.com/", "Instagram": "https://www.instagram.com/mamiguide/", "YouTube": "https://www.youtube.com/channel/UCg1rKs-IVFnbquAwRAb7euw"},
+    s: ["母嬰媒體數據平台、月子中心媒合", "月子中心管理顧問", "金孕獎大型活動策劃"],
+    w: "母嬰品牌、媒體廣告代理商、金融保險與汽車品牌" },
+  { n: "彭琮瑋 Sean", pro: "虛擬實境軟體開發", co: "新視代影音科技", cat: "科技資訊", id: "sean",
+    s: ["AR 濾鏡、VR 互動應用", "影音設備工程", "觀光工廠、博物館互動導覽"],
+    w: "策展公司、活動公司、展覽企劃公司" },
+  { n: "蔡瑞玲 Bunny", pro: "保險理財規劃", co: "國泰人壽", cat: "專業服務", id: "bunny",
+    s: ["家庭保障與退休規劃", "資產配置、海內外不動產", "公司團險、房屋貸款／轉貸"],
+    w: "有資產配置需求的企業主、高資產族群" },
+  { n: "李孟居", pro: "廣告工程・AI 系統整合", co: "奇華廣告／奇華智能行銷", cat: "品牌行銷", id: "mengju", about: "奇華廣告自 1973 年在新竹經營，提供壓克力客製加工、招牌與廣告工程、UV 直噴輸出與平面設計；旗下奇華智能行銷投入 AI 互動應用。",
+    l: {"官網": "https://www.chi-hwa.com.tw/", "Instagram": "https://www.instagram.com/chihwa219", "LINE": "https://line.me/R/ti/p/%40743ixdnx", "YouTube": "https://www.youtube.com/@CHIHWA_CHILUNG"},
+    s: ["壓克力製品、雕刻牌、大圖輸出", "AI 客服、流程自動化、派工系統", "模擬高爾夫、互動導覽機"],
+    w: "旅館、養生會館、需要 AI 串接系統的企業" },
+  { n: "蔣佩珊 Dora", pro: "公司律師", co: "朗言法律事務所", cat: "專業服務", id: "dora",
+    s: ["商務契約草擬與協商", "公司設立、股權規劃、併購", "商務訴訟、家族傳承"],
+    w: "尚無固定法顧的中小企業、診所" },
+  { n: "邱丞璿", pro: "口服保健（鹿胎盤素）", co: "", cat: "健康母嬰", id: "chengxuan",
+    s: ["紐西蘭鹿胎盤素，5 項專利成分", "美容、保健、寵物、醫美通路"],
+    w: "美容師、醫美診所、動物醫院" },
+  { n: "辜琪鈞 CC", pro: "藝術展覽・學術交流", co: "蝶映藝術", cat: "空間活動", id: "cc", about: "蝶映藝術（DE Global Art Agency）是國際藝術策展經紀公司，代理藝術家參加國際藝博會與獎項，並在巴黎成立藝術協會 ALEA 推動亞歐學術交流。辜琪鈞本身也是膠彩藝術家。",
+    l: {"官網": "https://www.deglobalart-alea.com", "Instagram": "https://www.instagram.com/deglobalartagencyalea/", "Facebook": "https://www.facebook.com/DEglobalartagencyalea/", "LINE": "https://lin.ee/UgqQx3Z", "Podcast《大藝術家》": "https://podcasts.apple.com/us/podcast/id1743570474", "辜琪鈞個人網站": "https://www.kuchichun.com/"},
+    s: ["國際藝術獎項與展覽", "藝術博覽會展位、全家廣告牆", "校園講座、企業校園競賽選才"],
+    w: "學校、社區、企業人資／培訓主管、藝術品買家" },
+  { n: "楊舒茜 Kate", pro: "水晶療癒・健康甜點", co: "覓室 Miss K 療癒事務所", cat: "健康母嬰", id: "kate",
+    s: ["水晶療癒與身心靈課程", "藍帶甜點師的健康蛋糕", "節慶、企業福委禮品"],
+    w: "福委會、月子中心、百貨公司" },
+  { n: "林雪儒", pro: "到府護理服務", co: "所愛", cat: "健康母嬰", id: "xueru",
+    s: ["新生兒到府照護、作息睡眠建立", "產後哺乳與傷口支持", "長輩住院陪伴與返家照護"],
+    w: "婦產科、月子中心、小兒科" },
+  { n: "胡百敬", pro: "企業資訊系統", co: "集英信誠 MentorTrust", cat: "科技資訊", id: "baijing", about: "集英信誠（MentorTrust Taiwan）是台北的資訊顧問公司，提供 SQL Server、商業智慧（BI）、系統架構與 Azure 等顧問與開發。胡百敬是微軟 Data Platform MVP，著有多本 SQL Server、Power BI 技術書。",
+    l: {"官網": "https://www.mentortrust.com", "Facebook": "https://www.facebook.com/MentorTrust/", "YouTube": "https://www.youtube.com/channel/UC7AKZGkX9x7RdUGDRELdGCA"},
+    s: ["微軟技術系統諮詢、開發、維護", "AI／BI 商業決策工具", "顧問、教育訓練、緊急救援"],
+    w: "需要系統開發維護的中大型企業" },
+  { n: "盧柏翰", pro: "豎屏劇導演・空拍", co: "萊安史德影像製作", cat: "品牌行銷", id: "bohan",
+    s: ["豎屏短劇產品置入", "附贈產品介紹短影音", "法人空拍"],
+    w: "廣告行銷預算 10 萬以上的公司、影音平台" },
+  { n: "劉俊佑", pro: "商業攝影", co: "修改次數有限公司 final_final studio", cat: "品牌行銷", id: "junyou", about: "final_final studio 是 2019 年成立的台北影像行銷工作室，提供商業攝影、廣告、企業形象與短片製作，作品多為群眾募資專案的產品攝影與影片。",
+    l: {"官網": "https://www.finalfinalstudio.com/", "Instagram": "https://www.instagram.com/final_final.mag/", "Facebook": "https://www.facebook.com/finalfinal.fb"},
+    s: ["各類商業攝影", "網路廣告影片", "群眾募資影像製作"],
+    w: "有產品的中小企業、餐飲品牌、群募團隊" },
+  { n: "洪凡熙", pro: "短影音行銷", co: "豐賦數位 FUNFOOL", cat: "品牌行銷", id: "fanxi", about: "FUNFOOL 豐賦數位是台中的短影音代操公司，提供品牌定位、腳本、拍攝、後製到廣告投放的一條龍服務，也做個人 IP 與 Podcast 製作。",
+    l: {"官網": "https://funfool.co/", "Instagram": "https://www.instagram.com/funfool.co/", "LINE": "https://line.me/R/ti/p/@871oxwlq", "YouTube": "https://www.youtube.com/@fongfu888"},
+    s: ["品牌短影音全方位代運營", "腳本、拍攝、後製、數據分析", "全網累積流量破十億"],
+    w: "營收千萬以上中小企業、B2C 消費品牌" },
+  { n: "陸駿豪", pro: "消毒除蟲", co: "", cat: "專業服務", id: "junhao",
+    s: ["住家到醫療機構蟲害排除", "病媒防治專業執照", "服務新竹以北 200 餘家長照機構"],
+    w: "醫療院所、月子中心、長照機構、連鎖店" },
+  { n: "盧皓宜 Holly", pro: "國際貿易進出口", co: "喜德開科技 CDrive", cat: "專業服務", id: "holly", about: "喜德開科技（CDrive）是日本 IT 公司 Cdrive Inc. 的台灣法人，以日系標準承接系統與軟體開發，也經營台灣烏龍茶銷售。",
+    l: {"官網": "https://cdrive.tw/"},
+    s: ["台灣特色商品開發", "推廣至日本與美國市場", "軟體開發"],
+    w: "想出海美日的品牌、有軟體需求的公司" },
+  { n: "謝仁堃 小方", pro: "活動硬體設備統籌", co: "鑫海創意", cat: "空間活動", id: "renkun",
+    s: ["活動整合", "燈光音響硬體", "實體藝術規劃"],
+    w: "活動企劃公司、品牌顧問、企業福委會" },
+  { n: "吳佳玹 寶拉", pro: "媒體公關", co: "口袋整合行銷", cat: "品牌行銷", id: "paula", about: "口袋整合行銷是台北的媒體公關公司，由資深媒體人吳佳玹創辦，承辦商品發表記者會與媒體話題推廣，客戶橫跨餐飲、珠寶、航空等產業。",
+    l: {"Facebook": "https://www.facebook.com/pocket.marketing/", "工商時報專訪": "https://www.ctee.com.tw/news/20231011700172-439901"},
+    s: ["新聞曝光與記者會執行", "電視、網路、平面媒體操作", "二十年媒體公關經驗"],
+    w: "有新聞曝光需求的企業、上市櫃公司行銷窗口" },
+];
+
+const CATS = ["全部", ...new Set(M.map(m => m.cat))];
+const $q = document.getElementById("q"), $chips = document.getElementById("chips"), $list = document.getElementById("list");
+let cat = "全部";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+$chips.innerHTML = CATS.map(c => `<button type="button" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+$chips.onclick = e => {
+  if (e.target.tagName !== "BUTTON") return;
+  cat = e.target.textContent;
+  [...$chips.children].forEach(b => b.setAttribute("aria-pressed", b === e.target));
+  render();
+};
+$q.oninput = e => e.isComposing || render(); // ponytail: skip half-typed 注音/拼音
+$q.addEventListener("compositionend", render);
+
+function render() {
+  const q = $q.value.trim().toLowerCase();
+  const rows = M.filter(m => (cat === "全部" || m.cat === cat) &&
+    (!q || [m.n, m.pro, m.co, m.cat, m.about || "", ...m.s].join(" ").toLowerCase().includes(q)));
+  $list.innerHTML = rows.length ? rows.map(m => `
+    <a class="card" href="#/${m.id}">
+      <img class="ph" src="photos/${m.id}.webp" alt="" loading="lazy" width="84" height="84">
+      <div>
+        <p class="pro">${esc(m.pro)}</p>
+        <p class="name">${esc(m.n)}</p>
+        ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
+      </div>
+      <dl class="gw">
+        <dt>我有</dt><dd>${esc(m.s.slice(0, 2).join("、"))}</dd>
+        <dt>我要</dt><dd>${esc(m.w)}</dd>
+      </dl>
+    </a>`).join("") : `<p class="empty">找不到符合的專業，換個關鍵字試試。</p>`;
+}
+
+// ponytail: hash routing (#/id) keeps it one static file; switch to generated pages if LINE/FB link previews per person matter.
+const $home = document.getElementById("home"), $profile = document.getElementById("profile");
+const homeTitle = document.title;
+let homeScroll = 0, fromHome = false, lastId = "";
+function route(e) {
+  const m = M.find(x => "#/" + x.id === location.hash);
+  if (!m) {
+    $profile.hidden = true; $home.hidden = false;
+    document.title = homeTitle;
+    scrollTo(0, homeScroll);
+    if (lastId) $list.querySelector(`[href="#/${lastId}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  if (!$home.hidden) homeScroll = scrollY;
+  fromHome = !!e && !$home.hidden; // only a hashchange from the list, not a deep link
+  lastId = m.id;
+  const links = Object.entries(m.l || {}).filter(([, u]) => u.startsWith("https://"));
+  $profile.innerHTML = `
+    <a class="back" href="#">‹ 所有會員</a>
+    <img class="hero" src="photos/${m.id}.webp" alt="${esc(m.n)}">
+    <p class="pro">${esc(m.pro)}</p>
+    <h1 tabindex="-1">${esc(m.n)}</h1>
+    ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
+    <p style="margin:12px 0 0"><span class="tag">${esc(m.cat)}</span></p>
+    ${m.about ? `<p class="about">${esc(m.about)}</p>` : ""}
+    <h2>服務內容</h2>
+    <ul>${m.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h2>我要</h2>
+    <p style="margin:0">${esc(m.w)}</p>
+    ${links.length ? `<h2>連結</h2><div class="links">${links.map(([k, u]) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>` : ""}`;
+  $home.hidden = true; $profile.hidden = false;
+  document.title = `${m.n}｜${m.pro}｜BNI 華網分會`;
+  scrollTo(0, 0);
+  $profile.querySelector("h1").focus({ preventScroll: true });
+}
+// back link pops history when we came from the list, so phone back-swipe doesn't reopen the profile
+$profile.onclick = e => { if (fromHome && e.target.closest(".back")) { e.preventDefault(); history.back(); } };
+addEventListener("hashchange", route);
+render();
+route();
+</script>
+</body>
+</html>
