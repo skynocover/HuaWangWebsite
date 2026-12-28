@@ -49,11 +49,16 @@
   /* profile */
   .profile { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
   .back { display: inline-block; color: var(--muted); text-decoration: none; padding: 8px 0 16px; }
-  .hero { width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: 20px; }
+  .hero { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: 20px; }
   .profile .pro { margin-top: 20px; font-size: 16px; }
   .profile h1 { margin: 4px 0; }
   .profile .co { font-size: 16px; }
   .about { margin: 16px 0 0; }
+  .about, .want { white-space: pre-line; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 0; }
+  .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .stats dt { color: var(--muted); font-size: 13px; }
+  .stats dd { margin: 0; color: var(--accent); font-size: clamp(22px, 6.5vw, 32px); font-weight: 700; line-height: 1.2; }
   .profile h2 { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 28px 0 8px; }
   .profile ul { margin: 0; padding-left: 1.2em; }
   .links { display: grid; gap: 8px; }
@@ -86,6 +91,8 @@
 
 <script>
 // ponytail: data inline, no build step. Move to a JSON/Google Sheet when non-devs need to edit.
+// Optional per member: stats {label: number}, clients, cardS/cardW (home card 我有/我要 text),
+// pos (photo vertical focus, 0% top - 100% bottom; also makes the profile photo square).
 const M = [
   { n: "鐘暐婷 KK", pro: "酒類釀造・客製紀念酒", co: "樹林酒廠", cat: "餐飲食品", id: "kk", about: "樹林酒廠位於新北市樹林，製酒歷史可追溯至 1906 年，近年轉型為特殊酒酒廠，推出 ShinyQ 炫霓刻星漩酒系列與客製酒代工。",
     l: {"關於酒國女王": "https://linkgoods.com/shulinwinery", "Instagram": "https://www.instagram.com/99_wine", "LINE": "https://lin.ee/80dw8OM"},
@@ -95,7 +102,7 @@ const M = [
     l: {"官網": "https://devellen.com/tw", "Instagram": "https://www.instagram.com/devellen.design/"},
     s: ["品牌健檢、商標、識別系統", "網站 UX/UI、包裝、展場、銷售簡報", "Red Dot、Good Design Award 等國際獎項"],
     w: "具 ESG 價值的企業、中大型國際企業" },
-  { n: "周耕發 Bryan", pro: "家具設計製造", co: "SMILE LIVING 微笑家居", cat: "空間活動", id: "bryan", about: "Smile Living 微笑家居是台北的家具品牌，展間位於大安區青田街。",
+  { n: "周耕發 Bryan", pro: "家具設計製造", co: "SMILE LIVING 微笑家居", cat: "空間活動", id: "bryan", pos: "60%", about: "Smile Living 微笑家居是台北的家具品牌，展間位於大安區青田街。",
     l: {"Facebook": "https://www.facebook.com/smileliving.furniture/"},
     s: ["世界各地特色選品", "客製化家具，印尼自營工廠", "大安區青田街展場"],
     w: "室內設計師、旅館民宿業者、家具通路商" },
@@ -107,16 +114,16 @@ const M = [
     l: {"官網": "https://enlight.academy"},
     s: ["企業親子養育內訓", "育兒困擾一對一諮詢", "智慧父母研習社、季度年度陪跑"],
     w: "有親子教育需求的家長、企業內訓窗口、母嬰品牌" },
-  { n: "詹述親", pro: "AI 健康飲食 App", co: "Healthy Plate 心意連", cat: "科技資訊", id: "shuqin", about: "Healthy Plate 是心意連推出的 AI 飲食紀錄 App：拍下餐點，AI 估算份量、熱量與營養比例，也可搭配智慧餐盤，並提供企業員工健康方案。",
+  { n: "詹述親", pro: "AI 健康飲食 App", co: "Healthy Plate 心意連", cat: "科技資訊", id: "shuqin", about: "Healthy Plate 是心意連開發的健康紀錄 App，一支手機追蹤吃、睡、動，不用穿戴裝置。心意連以它為核心，提供 28 天企業員工健康促進方案。",
     l: {"官網": "https://healthyplate.app/", "App Store": "https://apps.apple.com/tw/app/id6743633499"},
-    s: ["AI 飲食紀錄與健康行為數據", "Rewards 兌換回饋", "體育署 ASPN 運動科技加速器團隊"],
-    w: "連鎖健身房、健康餐飲品牌、企業人資／ESG 部門" },
+    s: ["28 天企業健康活動", "員工吃、睡、動追蹤", "企業匿名彙整報告", "EAP 員工協助方案"],
+    w: "50 人以上企業人資／ESG／職護、健檢機構合作窗口" },
   { n: "吳柏叡 Reno", pro: "影像創意策略", co: "NICEBOYZ 吉映影像", cat: "品牌行銷", id: "reno", about: "Niceboyz 吉映影像成立於 2020 年，拍攝品牌與個人形象影片、IPO 企業簡介、商業廣告、訪談紀錄片與社群短影音，從創意策略到後製一手包辦。",
     l: {"官網": "https://niceboyz.com.tw", "Instagram": "https://instagram.com/niceboyz_production/", "Facebook": "https://www.facebook.com/Niceboyzproduction/", "YouTube": "https://www.youtube.com/@niceboyzproduction"},
     s: ["企業形象、創辦人品牌傳記", "ESG 與招募形象影像", "商品廣告、訪談紀錄片"],
     w: "品牌顧問公司、海外參展企業、傳產接班人" },
   { n: "洪翊翔 Ethan", pro: "台灣高山茶", co: "雲夢茗園／興義誠文創", cat: "餐飲食品", id: "ethan", about: "雲夢茗園位於南投仁愛鄉武界，以友善農耕生產台灣高山茶、春茶、冬茶與紅水烏龍，並在台中設有展示店。",
-    l: {"雲夢茗園官網": "https://www.twhazetea.com/", "線上訂購": "https://twhazetea.liteshop.tw/", "Facebook": "https://www.facebook.com/twhazetea", "LINE": "https://line.me/R/ti/p/%40arashi1992"},
+    l: {"雲夢茗園官網": "https://twhazetea.freestore.tw/", "Facebook": "https://www.facebook.com/twhazetea", "LINE": "https://line.me/R/ti/p/%40sof4713r"},
     s: ["產地認證、安全檢測的高山茶", "南投比賽茶金牌", "小量客製茶葉茶包、禮贈品"],
     w: "有送禮需求的企業、團購主、通路商" },
   { n: "吳有擇", pro: "AI 數位轉型", co: "零創科技", cat: "科技資訊", id: "youze", about: "零創科技（Spryinno）是台中的 AI 新創，推出 AI 採購詢價助理與給律師事務所的 Lex AI 法務助理，入選 2025 台灣新創世界盃 Top 50。",
@@ -137,9 +144,11 @@ const M = [
     l: {"官網": "https://www.chi-hwa.com.tw/", "Instagram": "https://www.instagram.com/chihwa219", "LINE": "https://line.me/R/ti/p/%40743ixdnx", "YouTube": "https://www.youtube.com/@CHIHWA_CHILUNG"},
     s: ["壓克力製品、雕刻牌、大圖輸出", "AI 客服、流程自動化、派工系統", "模擬高爾夫、互動導覽機"],
     w: "旅館、養生會館、需要 AI 串接系統的企業" },
-  { n: "蔣佩珊 Dora", pro: "公司律師", co: "朗言法律事務所", cat: "專業服務", id: "dora",
-    s: ["商務契約草擬與協商", "公司設立、股權規劃、併購", "商務訴訟、家族傳承"],
-    w: "尚無固定法顧的中小企業、診所" },
+  { n: "蔣佩珊 Dora", pro: "企業法律顧問・民事律師", co: "朗言法律事務所", cat: "專業服務", id: "dora", about: "朗言法律事務所主持律師，協助中小企業、與股東間處理契約、勞資與股權問題，在糾紛發生前先把規則談清楚；真的有爭議時，也能接手協商與訴訟。\n客戶形容我：耐心聆聽每個細節，適時提出關鍵問題，站在客戶的立場，有效率地協商、處理紛爭。",
+    l: {"官網": "https://justiceway-law.com/", "LINE 官方帳號": "https://line.me/R/ti/p/%40333svctx", "電話 02-6605-7869": "tel:+886266057869"},
+    s: ["商務契約草擬、審閱與協商", "勞資爭議、職場不法侵害與性騷擾調查", "公司設立、股東協議與股權規劃", "商務訴訟、企業主家族傳承與繼承規劃"],
+    w: "尚無固定法律顧問的中小企業、診所，特別是正要簽約、找股東合夥，或遇到員工爭議的老闆",
+    cardS: "契約草擬與審閱、勞資爭議、股權規劃、企業法律顧問", cardW: "尚無固定法律顧問的中小企業、診所" },
   { n: "邱丞璿", pro: "口服保健（鹿胎盤素）", co: "", cat: "健康母嬰", id: "chengxuan",
     s: ["紐西蘭鹿胎盤素，5 項專利成分", "美容、保健、寵物、醫美通路"],
     w: "美容師、醫美診所、動物醫院" },
@@ -164,10 +173,13 @@ const M = [
     l: {"官網": "https://www.finalfinalstudio.com/", "Instagram": "https://www.instagram.com/final_final.mag/", "Facebook": "https://www.facebook.com/finalfinal.fb"},
     s: ["各類商業攝影", "網路廣告影片", "群眾募資影像製作"],
     w: "有產品的中小企業、餐飲品牌、群募團隊" },
-  { n: "洪凡熙", pro: "短影音行銷", co: "豐賦數位 FUNFOOL", cat: "品牌行銷", id: "fanxi", about: "FUNFOOL 豐賦數位是台中的短影音代操公司，提供品牌定位、腳本、拍攝、後製到廣告投放的一條龍服務，也做個人 IP 與 Podcast 製作。",
-    l: {"官網": "https://funfool.co/", "Instagram": "https://www.instagram.com/funfool.co/", "LINE": "https://line.me/R/ti/p/@871oxwlq", "YouTube": "https://www.youtube.com/@fongfu888"},
-    s: ["品牌短影音全方位代運營", "腳本、拍攝、後製、數據分析", "全網累積流量破十億"],
-    w: "營收千萬以上中小企業、B2C 消費品牌" },
+  { n: "洪凡熙 Kim", pro: "短影音行銷", co: "豐賦數位 FUNFOOL｜執行長", cat: "品牌行銷", id: "fanxi", pos: "60%", about: "幫助品牌用短影音，業績提升30%\n一條龍服務：企業定位、內容策略、腳本與拍攝、後製製作到廣告投放，一個團隊全包。",
+    stats: {"支短影音": "10,000+", "合作品牌": "100+", "全網流量": "破億"},
+    clients: "中國信託、臺灣電力公司、World Gym世界健身、國泰健康管理、幣安、特力屋、台中市政府、雲林縣政府、海巡署、犀牛盾、白博士、諾貝爾眼科、晨間廚房、愛菲爾系統傢俱",
+    l: {"加 LINE 聊合作": "https://line.me/R/ti/p/@871oxwlq", "官網": "https://funfool.co/", "Instagram": "https://www.instagram.com/funfool.co/", "YouTube": "https://www.youtube.com/@fongfu888"},
+    s: ["個人IP短影音代操：定位、腳本、拍攝、後製", "品牌短影音代操：定位、腳本、拍攝、後製、數據優化", "品牌形象影片", "AI 影片製作"],
+    w: "想做短影音、卻沒有內部團隊的品牌老闆與行銷主管（年營收千萬以上）\n你身邊有人提到過「好像可以試試看拍短影音！」嗎？請介紹給我。",
+    cardS: "短影音代操一條龍＋AI 影片，累計萬支作品、百家品牌", cardW: "想做短影音的品牌（診所醫療、健康類、科技產品）" },
   { n: "陸駿豪", pro: "消毒除蟲", co: "", cat: "專業服務", id: "junhao",
     s: ["住家到醫療機構蟲害排除", "病媒防治專業執照", "服務新竹以北 200 餘家長照機構"],
     w: "醫療院所、月子中心、長照機構、連鎖店" },
@@ -202,18 +214,18 @@ $q.addEventListener("compositionend", render);
 function render() {
   const q = $q.value.trim().toLowerCase();
   const rows = M.filter(m => (cat === "全部" || m.cat === cat) &&
-    (!q || [m.n, m.pro, m.co, m.cat, m.about || "", ...m.s].join(" ").toLowerCase().includes(q)));
+    (!q || [m.n, m.pro, m.co, m.cat, m.about || "", m.clients || "", ...m.s].join(" ").toLowerCase().includes(q)));
   $list.innerHTML = rows.length ? rows.map(m => `
     <a class="card" href="#/${m.id}">
-      <img class="ph" src="photos/${m.id}.webp" alt="" loading="lazy" width="84" height="84">
+      <img class="ph" src="photos/${m.id}.webp" alt="" loading="lazy" width="84" height="84"${m.pos ? ` style="object-position:50% ${m.pos}"` : ""}>
       <div>
         <p class="pro">${esc(m.pro)}</p>
         <p class="name">${esc(m.n)}</p>
         ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
       </div>
       <dl class="gw">
-        <dt>我有</dt><dd>${esc(m.s.slice(0, 2).join("、"))}</dd>
-        <dt>我要</dt><dd>${esc(m.w)}</dd>
+        <dt>我有</dt><dd>${esc(m.cardS || m.s.slice(0, 2).join("、"))}</dd>
+        <dt>我要</dt><dd>${esc(m.cardW || m.w)}</dd>
       </dl>
     </a>`).join("") : `<p class="empty">找不到符合的專業，換個關鍵字試試。</p>`;
 }
@@ -234,19 +246,22 @@ function route(e) {
   if (!$home.hidden) homeScroll = scrollY;
   fromHome = !!e && !$home.hidden; // only a hashchange from the list, not a deep link
   lastId = m.id;
-  const links = Object.entries(m.l || {}).filter(([, u]) => u.startsWith("https://"));
+  const links = Object.entries(m.l || {}).filter(([, u]) => /^(https:\/\/|tel:)/.test(u));
   $profile.innerHTML = `
     <a class="back" href="#">‹ 所有會員</a>
-    <img class="hero" src="photos/${m.id}.webp" alt="${esc(m.n)}">
+    <img class="hero" src="photos/${m.id}.webp" alt="${esc(m.n)}"${m.pos ? ` style="aspect-ratio:1;width:min(100%,70vh);object-position:50% ${m.pos}"` : ""}>
     <p class="pro">${esc(m.pro)}</p>
     <h1 tabindex="-1">${esc(m.n)}</h1>
     ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
     <p style="margin:12px 0 0"><span class="tag">${esc(m.cat)}</span></p>
     ${m.about ? `<p class="about">${esc(m.about)}</p>` : ""}
+    ${m.stats ? `<dl class="stats">${Object.entries(m.stats).map(([k, v]) =>
+      `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+    ${m.clients ? `<h2>合作客戶</h2><p style="margin:0">${esc(m.clients)}</p>` : ""}
     <h2>服務內容</h2>
     <ul>${m.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     <h2>我要</h2>
-    <p style="margin:0">${esc(m.w)}</p>
+    <p class="want" style="margin:0">${esc(m.w)}</p>
     ${links.length ? `<h2>連結</h2><div class="links">${links.map(([k, u]) =>
       `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>` : ""}`;
   $home.hidden = true; $profile.hidden = false;
