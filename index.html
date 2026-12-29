@@ -17,7 +17,16 @@
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     -webkit-font-smoothing: antialiased; }
-  header { padding: 32px 16px 8px; max-width: 960px; margin: 0 auto; }
+  :lang(ja) body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+  :lang(ko) body { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  .lang { max-width: 960px; margin: 0 auto; padding: 12px 16px 0; display: grid; justify-content: end; align-items: center; }
+  .lang > * { grid-area: 1 / 1; }
+  .lang select { appearance: none; font: inherit; padding: 8px 36px 8px 40px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .lang svg { width: 18px; height: 18px; margin: 0 14px; pointer-events: none; z-index: 1;
+    fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lang svg:last-child { width: 14px; justify-self: end; }
+  header { padding: 16px 16px 8px; max-width: 960px; margin: 0 auto; }
   .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: 13px; margin: 0; }
   h1 { font-size: clamp(26px, 7vw, 40px); line-height: 1.2; margin: 6px 0 8px; text-wrap: balance; }
   .lede { color: var(--muted); margin: 0; }
@@ -28,18 +37,22 @@
   .chips button { flex: none; font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
   .chips button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  @media (min-width: 700px) { .chips { flex-wrap: wrap; } }
   [tabindex="-1"]:focus { outline: none; }
   main { max-width: 960px; margin: 0 auto; padding: 4px 16px 48px;
     display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+  main:not(:lang(zh)) { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); } /* longer text, wider cards */
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none;
-    display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; padding: 12px; align-items: center; transition: transform .15s; }
+    display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; padding: 12px; align-items: start;
+    grid-row: span 2; grid-template-rows: subgrid; /* dividers line up across a row */ transition: transform .15s; }
   .card:active { transform: scale(.98); }
-  .card::after { content: "›"; color: var(--muted); font-size: 24px; padding-right: 4px; grid-column: 3; grid-row: 1; }
+  .card::after { content: "›"; color: var(--muted); font-size: 24px; padding-right: 4px; grid-column: 3; grid-row: 1; align-self: center; }
   .ph, .hero { object-fit: cover; object-position: top; background: var(--line);
     outline: 1px solid rgb(0 0 0 / .06); outline-offset: -1px; }
   .ph { width: 84px; height: 84px; border-radius: 12px; }
   .pro { color: var(--accent); font-weight: 700; font-size: 15px; margin: 0; }
   .name { font-size: 18px; font-weight: 700; margin: 0; }
+  .orig { color: var(--muted); font-size: .8em; font-weight: 400; white-space: nowrap; }
   .co { color: var(--muted); font-size: 14px; margin: 0; }
   .gw { grid-column: 1 / -1; margin: 0; padding-top: 10px; border-top: 1px solid var(--line);
     display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; }
@@ -70,11 +83,21 @@
 </style>
 </head>
 <body>
+<div class="lang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+  <select id="lang" aria-label="Language / 語言">
+    <option value="zh" lang="zh-Hant">繁體中文</option>
+    <option value="en" lang="en">English</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option>
+  </select>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+</div>
 <div id="home">
 <header>
-  <p class="eyebrow">BNI 華網分會</p>
-  <h1>一個專業，一位代表</h1>
-  <p class="lede">全台第一個全線上成立的分會。找到你需要的專業，點進去看完整介紹。</p>
+  <p class="eyebrow" data-t="chapter">BNI 華網分會</p>
+  <h1 data-t="h1">一個專業，一位代表</h1>
+  <p class="lede" data-t="lede">全台第一個全線上成立的分會。找到你需要的專業，點進去看完整介紹。</p>
 </header>
 
 <div class="tools">
@@ -87,12 +110,14 @@
 
 <article id="profile" class="profile" hidden></article>
 
-<footer>BNI 華網分會 · 有溫度 · 有效率 · 有合作</footer>
+<footer data-t="footer">BNI 華網分會 · 有溫度 · 有效率 · 有合作</footer>
 
-<script>
+<script type="module">
 // ponytail: data inline, no build step. Move to a JSON/Google Sheet when non-devs need to edit.
 // Optional per member: stats {label: number}, clients, cardS/cardW (home card 我有/我要 text),
 // pos (photo vertical focus, 0% top - 100% bottom; also makes the profile photo square).
+// Translations live in lang/{en,ja,ko}.json keyed by member id; anything missing there falls back to the Chinese here.
+// After editing a member, update those files too and run: node check-i18n.mjs
 const M = [
   { n: "鐘暐婷 KK", pro: "酒類釀造・客製紀念酒", co: "樹林酒廠", cat: "餐飲食品", id: "kk", about: "樹林酒廠位於新北市樹林，製酒歷史可追溯至 1906 年，近年轉型為特殊酒酒廠，推出 ShinyQ 炫霓刻星漩酒系列與客製酒代工。",
     l: {"關於酒國女王": "https://linkgoods.com/shulinwinery", "Instagram": "https://www.instagram.com/99_wine", "LINE": "https://lin.ee/80dw8OM"},
@@ -189,22 +214,67 @@ const M = [
     w: "想出海美日的品牌、有軟體需求的公司" },
   { n: "謝仁堃 小方", pro: "活動硬體設備統籌", co: "鑫海創意", cat: "空間活動", id: "renkun",
     s: ["活動整合", "燈光音響硬體", "實體藝術規劃"],
-    w: "活動企劃公司、品牌顧問、企業福委會" },
+    w: "活動企劃公司、品牌顧問、4A 廣告公關公司、建商代銷、露營業主、婚禮顧問、上市櫃公司福委會",
+    cardW: "活動企劃公司、品牌顧問、企業福委會" },
   { n: "吳佳玹 寶拉", pro: "媒體公關", co: "口袋整合行銷", cat: "品牌行銷", id: "paula", about: "口袋整合行銷是台北的媒體公關公司，由資深媒體人吳佳玹創辦，承辦商品發表記者會與媒體話題推廣，客戶橫跨餐飲、珠寶、航空等產業。",
     l: {"Facebook": "https://www.facebook.com/pocket.marketing/", "工商時報專訪": "https://www.ctee.com.tw/news/20231011700172-439901"},
     s: ["新聞曝光與記者會執行", "電視、網路、平面媒體操作", "二十年媒體公關經驗"],
     w: "有新聞曝光需求的企業、上市櫃公司行銷窗口" },
+  { n: "阿跳", pro: "AI 數位經紀", co: "口袋經紀 Pocketpro", cat: "品牌行銷", id: "jump", about: "口袋經紀（Pocketpro）是 AI 行銷經紀平台，由 AI 助理協助找人選、發邀約、追回覆，合約、勞報單、二代健保與撥款則由真人團隊執行。資料庫收錄 3 萬多筆網紅、主持、模特兒等人才資料，服務 50 多家企業用戶。",
+    l: {"官網": "https://www.get-pocketpro.com"},
+    s: ["網紅、主持、模特兒、舞者資源", "AI 助理找人選、發邀約、追回覆", "合約、勞報單、二代健保與撥款代辦"],
+    w: "公關公司、10 人以上 50 人以下消費品品牌的行銷窗口" },
 ];
 
-const CATS = ["全部", ...new Set(M.map(m => m.cat))];
-const $q = document.getElementById("q"), $chips = document.getElementById("chips"), $list = document.getElementById("list");
-let cat = "全部";
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $lang = document.getElementById("lang"), LANGS = [...$lang.options].map(o => o.value);
+const store = { get() { try { return localStorage.lang; } catch {} }, set(v) { try { localStorage.lang = v; } catch {} } };
+// ?lang= (shareable) > last choice > browser language > English
+const pick = new URLSearchParams(location.search).get("lang");
+let lang = [pick, store.get(), ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())].find(l => LANGS.includes(l)) || "en";
+let L = {};
+if (lang !== "zh") {
+  try {
+    const res = await fetch(`lang/${lang}.json`);
+    if (!res.ok) throw new Error(res.status);
+    L = await res.json();
+  } catch (e) {
+    console.error("translation failed to load, showing Chinese", e);
+    lang = "zh";
+  }
+}
+$lang.value = lang;
+$lang.onchange = () => { store.set($lang.value); location.search = "lang=" + $lang.value; }; // reload keeps the #/id hash
 
-$chips.innerHTML = CATS.map(c => `<button type="button" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+const T = { chapter: "BNI 華網分會", all: "全部", have: "我有", want: "我要", back: "所有會員", clients: "合作客戶", services: "服務內容", links: "連結",
+  empty: "找不到符合的專業，換個關鍵字試試。", sep: "、", ...L.ui };
+const catName = c => L.cats?.[c] || c;
+const text = m => [m.n, m.pro, m.co, m.cat, catName(m.cat), m.about, m.clients, ...m.s].join(" ").toLowerCase();
+for (const m of M) {
+  m.find = text(m); // Chinese stays searchable in every language
+  if (L.m) { Object.assign(m, L.m[m.id]); m.find += " " + text(m); }
+}
+const $q = document.getElementById("q"), $chips = document.getElementById("chips"), $list = document.getElementById("list");
+if (L.ui) {
+  document.documentElement.lang = lang;
+  document.title = T.title;
+  document.querySelector("meta[name=description]").content = T.desc;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[el.dataset.t]);
+  $q.placeholder = T.ph;
+  $q.ariaLabel = T.search;
+  $chips.ariaLabel = T.catsLabel;
+}
+
+const CATS = ["", ...new Set(M.map(m => m.cat))]; // "" = all
+let cat = "";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// "Devin Huang (黃崇恩)": the original Chinese name goes in a small unbreakable span; cards drop it from the company
+const ORIG = / \(([^)]*\p{Script=Han}[^)]*)\)/u;
+const name = s => esc(s).replace(ORIG, ' <span class="orig" lang="zh-Hant">$1</span>');
+
+$chips.innerHTML = CATS.map(c => `<button type="button" value="${esc(c)}" aria-pressed="${c === cat}">${esc(c ? catName(c) : T.all)}</button>`).join("");
 $chips.onclick = e => {
   if (e.target.tagName !== "BUTTON") return;
-  cat = e.target.textContent;
+  cat = e.target.value;
   [...$chips.children].forEach(b => b.setAttribute("aria-pressed", b === e.target));
   render();
 };
@@ -213,21 +283,20 @@ $q.addEventListener("compositionend", render);
 
 function render() {
   const q = $q.value.trim().toLowerCase();
-  const rows = M.filter(m => (cat === "全部" || m.cat === cat) &&
-    (!q || [m.n, m.pro, m.co, m.cat, m.about || "", m.clients || "", ...m.s].join(" ").toLowerCase().includes(q)));
+  const rows = M.filter(m => (!cat || m.cat === cat) && (!q || m.find.includes(q)));
   $list.innerHTML = rows.length ? rows.map(m => `
     <a class="card" href="#/${m.id}">
       <img class="ph" src="photos/${m.id}.webp" alt="" loading="lazy" width="84" height="84"${m.pos ? ` style="object-position:50% ${m.pos}"` : ""}>
       <div>
         <p class="pro">${esc(m.pro)}</p>
-        <p class="name">${esc(m.n)}</p>
-        ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
+        <p class="name">${name(m.n)}</p>
+        ${m.co ? `<p class="co">${esc(m.co.replace(ORIG, ""))}</p>` : ""}
       </div>
       <dl class="gw">
-        <dt>我有</dt><dd>${esc(m.cardS || m.s.slice(0, 2).join("、"))}</dd>
-        <dt>我要</dt><dd>${esc(m.cardW || m.w)}</dd>
+        <dt>${esc(T.have)}</dt><dd>${esc(m.cardS || m.s.slice(0, 2).join(T.sep))}</dd>
+        <dt>${esc(T.want)}</dt><dd>${esc(m.cardW || m.w)}</dd>
       </dl>
-    </a>`).join("") : `<p class="empty">找不到符合的專業，換個關鍵字試試。</p>`;
+    </a>`).join("") : `<p class="empty">${esc(T.empty)}</p>`;
 }
 
 // ponytail: hash routing (#/id) keeps it one static file; switch to generated pages if LINE/FB link previews per person matter.
@@ -248,24 +317,24 @@ function route(e) {
   lastId = m.id;
   const links = Object.entries(m.l || {}).filter(([, u]) => /^(https:\/\/|tel:)/.test(u));
   $profile.innerHTML = `
-    <a class="back" href="#">‹ 所有會員</a>
+    <a class="back" href="#">‹ ${esc(T.back)}</a>
     <img class="hero" src="photos/${m.id}.webp" alt="${esc(m.n)}"${m.pos ? ` style="aspect-ratio:1;width:min(100%,70vh);object-position:50% ${m.pos}"` : ""}>
     <p class="pro">${esc(m.pro)}</p>
-    <h1 tabindex="-1">${esc(m.n)}</h1>
+    <h1 tabindex="-1">${name(m.n)}</h1>
     ${m.co ? `<p class="co">${esc(m.co)}</p>` : ""}
-    <p style="margin:12px 0 0"><span class="tag">${esc(m.cat)}</span></p>
+    <p style="margin:12px 0 0"><span class="tag">${esc(catName(m.cat))}</span></p>
     ${m.about ? `<p class="about">${esc(m.about)}</p>` : ""}
     ${m.stats ? `<dl class="stats">${Object.entries(m.stats).map(([k, v]) =>
       `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-    ${m.clients ? `<h2>合作客戶</h2><p style="margin:0">${esc(m.clients)}</p>` : ""}
-    <h2>服務內容</h2>
+    ${m.clients ? `<h2>${esc(T.clients)}</h2><p style="margin:0">${esc(m.clients)}</p>` : ""}
+    <h2>${esc(T.services)}</h2>
     <ul>${m.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <h2>我要</h2>
+    <h2>${esc(T.want)}</h2>
     <p class="want" style="margin:0">${esc(m.w)}</p>
-    ${links.length ? `<h2>連結</h2><div class="links">${links.map(([k, u]) =>
-      `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>` : ""}`;
+    ${links.length ? `<h2>${esc(T.links)}</h2><div class="links">${links.map(([k, u]) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(L.labels?.[k] || k)}</a>`).join("")}</div>` : ""}`;
   $home.hidden = true; $profile.hidden = false;
-  document.title = `${m.n}｜${m.pro}｜BNI 華網分會`;
+  document.title = `${m.n}｜${m.pro}｜${T.chapter}`;
   scrollTo(0, 0);
   $profile.querySelector("h1").focus({ preventScroll: true });
 }
